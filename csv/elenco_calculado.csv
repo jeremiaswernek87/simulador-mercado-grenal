@@ -1,0 +1,66 @@
+clube,jogador,posicao,setor,nacionalidade,estrangeiro,idade,contrato_ate,meses_restantes,emprestado_de,situacao,valor_mercado_eur_mi,valor_mercado_brl_mi,fonte,data_coleta,salario_estimado_mi_mes,preco_venda_mi,preco_compra_definitiva_mi,renovacao_salario_mi_mes,renovacao_luvas_mi
+Grêmio,Gabriel Grando,Goleiro,GOL,Brasil,False,26,31/12/2029,36,,sob_contrato,1.5,9.25,Transfermarkt,08/12/2026,0.396,9.25,,,
+Grêmio,Weverton,Goleiro,GOL,Brasil,False,39,31/12/2028,24,,sob_contrato,0.7,4.32,Transfermarkt,08/12/2026,0.451,4.32,,,
+Grêmio,Thiago Beltrame,Goleiro,GOL,Brasil/Itália,False,23,31/12/2027,12,,sob_contrato,,,Transfermarkt,08/12/2026,0.151,0.0,,,
+Grêmio,Gabriel Menegon,Goleiro,GOL,Brasil,False,18,30/09/2028,21,,sob_contrato,,,Transfermarkt,08/12/2026,0.151,0.0,,,
+Grêmio,Gustavo Martins,Zagueiro,ZAG,Brasil,False,24,31/12/2027,12,,sob_contrato,5.0,30.85,Transfermarkt,08/12/2026,0.815,23.14,,,
+Grêmio,Wallace,Zagueiro,ZAG,Brasil,False,22,30/06/2031,54,,sob_contrato,3.0,18.51,Transfermarkt,08/12/2026,0.6,18.51,,,
+Grêmio,Wagner Leonardo,Zagueiro,ZAG,Brasil,False,27,31/12/2028,24,,sob_contrato,2.0,12.34,Transfermarkt,08/12/2026,0.47,12.34,,,
+Grêmio,Fabián Balbuena,Zagueiro,ZAG,Paraguai,True,35,30/06/2027,6,,sob_contrato,0.7,4.32,Transfermarkt,08/12/2026,0.451,2.16,,,
+Grêmio,Luis Eduardo,Zagueiro,ZAG,Brasil,False,18,31/05/2028,17,,sob_contrato,0.5,3.08,Transfermarkt,08/12/2026,0.205,2.31,,,
+Grêmio,Walter Kannemann,Zagueiro,ZAG,Argentina/Brasil,False,35,31/12/2027,12,,sob_contrato,0.35,2.16,Transfermarkt,08/12/2026,0.298,1.62,,,
+Grêmio,Athos Thawan,Zagueiro,ZAG,Brasil,False,21,31/12/2029,36,,sob_contrato,,,Transfermarkt,08/12/2026,0.151,0.0,,,
+Grêmio,Marlon,Lateral Esq.,LAT,Brasil,False,29,31/12/2028,24,,sob_contrato,3.5,21.59,Transfermarkt,08/12/2026,0.658,21.59,,,
+Grêmio,Pedro Gabriel,Lateral Esq.,LAT,Brasil,False,19,31/12/2028,24,,sob_contrato,2.0,12.34,Transfermarkt,08/12/2026,0.47,12.34,,,
+Grêmio,Caio Paulista,Lateral Esq.,LAT,Brasil,False,28,31/12/2026,0,Palmeiras,fim_emprestimo,1.5,9.25,Transfermarkt,08/12/2026,0.396,,9.25,,
+Grêmio,Diego Caito,Lateral Dir.,LAT,Brasil,False,22,31/12/2026,0,Goiás,fim_emprestimo,1.5,9.25,Transfermarkt,08/12/2026,0.396,,9.25,,
+Grêmio,João Pedro,Lateral Dir.,LAT,Brasil,False,30,31/12/2027,12,,sob_contrato,1.0,6.17,Transfermarkt,08/12/2026,0.466,4.63,,,
+Grêmio,Marcos Rocha,Lateral Dir.,LAT,Brasil,False,38,31/12/2026,0,,fim_contrato,0.15,0.93,Transfermarkt,08/12/2026,0.271,,,0.298,0.89
+Grêmio,Erick Noriega,Volante,VOL,Peru,True,25,31/12/2028,24,,sob_contrato,6.0,37.02,Transfermarkt,08/12/2026,0.909,37.02,,,
+Grêmio,Mathías Villasanti,Volante,VOL,Paraguai,True,29,31/12/2029,36,,sob_contrato,4.0,24.68,Transfermarkt,08/12/2026,0.713,24.68,,,
+Grêmio,Danilo Barbosa,Volante,VOL,Brasil,False,30,31/12/2028,24,,sob_contrato,2.0,12.34,Transfermarkt,08/12/2026,0.706,12.34,,,
+Grêmio,Filip Krovinovic,Volante,VOL,Croácia,True,31,31/12/2028,24,,sob_contrato,1.5,9.25,Transfermarkt,08/12/2026,0.594,9.25,,,
+Grêmio,Dodi,Volante,VOL,Brasil,False,30,31/12/2026,0,,fim_contrato,0.5,3.08,Transfermarkt,08/12/2026,0.307,,,0.338,1.01
+Grêmio,Juan Nardoni,Meia Central,VOL,Argentina/Itália,True,24,31/12/2029,36,,sob_contrato,7.0,43.19,Transfermarkt,08/12/2026,0.998,43.19,,,
+Grêmio,Tiago Augusto,Meia Central,VOL,Brasil,False,18,13/07/2027,7,,sob_contrato,0.5,3.08,Transfermarkt,08/12/2026,0.205,1.54,,,
+Grêmio,Riquelme,Meia Ofensivo,MEI,Brasil,False,20,31/12/2027,12,,sob_contrato,2.0,12.34,Transfermarkt,08/12/2026,0.47,9.25,,,
+Grêmio,Francis Amuzu,Ponta-Esquerda,ATA,Gana/Bélgica,True,27,31/12/2026,0,,fim_contrato,8.0,49.36,Transfermarkt,08/12/2026,1.081,,,1.189,3.57
+Grêmio,Jovane Cabral,Ponta-Esquerda,ATA,Cabo Verde/Portugal,True,28,31/12/2027,12,,sob_contrato,1.5,9.25,Transfermarkt,08/12/2026,0.396,6.94,,,
+Grêmio,Tetê,Ponta-Direita,ATA,Brasil,False,26,31/12/2029,36,,sob_contrato,7.0,43.19,Transfermarkt,08/12/2026,0.998,43.19,,,
+Grêmio,Cristian Pavón,Ponta-Direita,ATA,Argentina/Itália,True,30,31/12/2026,0,,fim_contrato,2.5,15.43,Transfermarkt,08/12/2026,0.807,,,0.888,2.66
+Grêmio,José Enamorado,Ponta-Direita,ATA,Colômbia,True,27,31/12/2028,24,,sob_contrato,2.5,15.43,Transfermarkt,08/12/2026,0.538,15.43,,,
+Grêmio,Roger,Ponta-Direita,ATA,Brasil,False,18,31/12/2028,24,,sob_contrato,0.4,2.47,Transfermarkt,08/12/2026,0.179,2.47,,,
+Grêmio,Carlos Vinícius,Centroavante,ATA,Brasil,False,31,31/12/2026,0,,fim_contrato,6.0,37.02,Transfermarkt,08/12/2026,1.364,,,1.5,4.5
+Grêmio,Matheus Nascimento,Centroavante,ATA,Brasil,False,22,30/06/2030,42,,sob_contrato,2.0,12.34,Transfermarkt,08/12/2026,0.47,12.34,,,
+Grêmio,Martin Braithwaite,Centroavante,ATA,Dinamarca/Guiana,True,35,31/12/2027,12,,sob_contrato,0.75,4.63,Transfermarkt,08/12/2026,0.47,3.47,,,
+Inter,Anthoni,Goleiro,GOL,Brasil,False,24,31/12/2029,36,,sob_contrato,3.0,18.51,Transfermarkt,08/12/2026,0.462,14.81,,,
+Inter,Matheus Cunha,Goleiro,GOL,Brasil,False,25,30/06/2027,6,Cruzeiro,emprestado,2.5,15.43,Transfermarkt,08/12/2026,0.414,,15.43,,
+Inter,Sergio Rochet,Goleiro,GOL,Uruguai/Itália,True,33,31/12/2026,0,,fim_contrato,1.8,11.11,Transfermarkt,08/12/2026,0.612,,,0.673,2.02
+Inter,Kauan,Goleiro,GOL,Brasil,False,23,31/12/2027,12,,sob_contrato,,,Transfermarkt,08/12/2026,0.116,0.0,,,
+Inter,Diego Esser,Goleiro,GOL,Brasil,False,21,31/12/2026,0,,fim_contrato,,,Transfermarkt,08/12/2026,0.116,,,0.128,0.38
+Inter,Victor Gabriel,Zagueiro,ZAG,Brasil,False,22,31/12/2029,36,,sob_contrato,4.0,24.68,Transfermarkt,08/12/2026,0.549,19.74,,,
+Inter,Guillermo Maripán,Zagueiro,ZAG,Chile,True,32,30/06/2028,18,,sob_contrato,2.0,12.34,Transfermarkt,08/12/2026,0.543,7.4,,,
+Inter,Félix Torres,Zagueiro,ZAG,Equador,True,29,31/12/2026,0,Corinthians,fim_emprestimo,0.8,4.94,Transfermarkt,08/12/2026,0.209,,4.94,,
+Inter,Juninho,Zagueiro,ZAG,Brasil,False,31,31/12/2027,12,,sob_contrato,0.7,4.32,Transfermarkt,08/12/2026,0.289,2.59,,,
+Inter,Gabriel Mercado,Zagueiro,ZAG,Argentina/Espanha,True,39,31/12/2026,0,,fim_contrato,0.1,0.62,Transfermarkt,08/12/2026,0.209,,,0.23,0.69
+Inter,Alexandro Bernabei,Lateral Esq.,LAT,Argentina/Itália,True,26,31/12/2028,24,,sob_contrato,8.0,49.36,Transfermarkt,08/12/2026,0.832,39.49,,,
+Inter,Matheus Bahia,Lateral Esq.,LAT,Brasil,False,27,31/12/2027,12,,sob_contrato,2.5,15.43,Transfermarkt,08/12/2026,0.414,9.26,,,
+Inter,Bruno Gomes,Lateral Dir.,LAT,Brasil/Itália,False,25,31/12/2027,12,,sob_contrato,7.0,43.19,Transfermarkt,08/12/2026,0.768,25.91,,,
+Inter,Braian Aguirre,Lateral Dir.,LAT,Argentina,True,26,31/12/2028,24,,sob_contrato,2.5,15.43,Transfermarkt,08/12/2026,0.414,12.34,,,
+Inter,Rodrigo Villagra,Volante,VOL,Argentina,True,25,31/12/2026,0,CSKA Moscou,fim_emprestimo,3.5,21.59,Transfermarkt,08/12/2026,0.507,,21.59,,
+Inter,Ronaldo,Volante,VOL,Brasil,False,30,31/12/2026,0,,fim_contrato,2.0,12.34,Transfermarkt,08/12/2026,0.543,,,0.597,1.79
+Inter,Thiago Maia,Volante,VOL,Brasil,False,29,31/12/2026,0,,fim_contrato,2.0,12.34,Transfermarkt,08/12/2026,0.362,,,0.398,1.19
+Inter,Benjamin,Volante,VOL,Gana,True,20,31/01/2028,13,,sob_contrato,,,Transfermarkt,08/12/2026,0.116,0.0,,,
+Inter,Paulinho Paula,Meia Central,VOL,Brasil,False,29,31/12/2027,12,,sob_contrato,1.0,6.17,Transfermarkt,08/12/2026,0.239,3.7,,,
+Inter,Bruno Henrique,Meia Central,VOL,Brasil/Itália,False,37,31/12/2026,0,,fim_contrato,0.3,1.85,Transfermarkt,08/12/2026,0.209,,,0.23,0.69
+Inter,Niclas Eliasson,Meia Direita,MEI,Suécia/Brasil,False,31,30/06/2027,6,AEK Atenas,emprestado,3.0,18.51,Transfermarkt,08/12/2026,0.693,,18.51,,
+Inter,Alan Patrick,Meia Ofensivo,MEI,Brasil,False,35,31/12/2027,12,,sob_contrato,2.0,12.34,Transfermarkt,08/12/2026,0.652,7.4,,,
+Inter,Calebe,Meia Ofensivo,MEI,Brasil,False,26,30/06/2027,6,Fortaleza,emprestado,1.5,9.25,Transfermarkt,08/12/2026,0.305,,9.25,,
+Inter,Allex,Meia Ofensivo,MEI,Brasil,False,20,31/12/2027,12,,sob_contrato,1.0,6.17,Transfermarkt,08/12/2026,0.239,3.7,,,
+Inter,Yago Noal,Meia Ofensivo,MEI,Brasil,False,19,31/12/2028,24,,sob_contrato,0.5,3.08,Transfermarkt,08/12/2026,0.158,2.46,,,
+Inter,Johan Carbonero,Ponta-Esquerda,ATA,Colômbia,True,27,31/12/2029,36,,sob_contrato,7.0,43.19,Transfermarkt,08/12/2026,0.768,34.55,,,
+Inter,Vitinho,Ponta-Esquerda,ATA,Brasil,False,27,30/06/2030,42,,sob_contrato,4.0,24.68,Transfermarkt,08/12/2026,0.549,19.74,,,
+Inter,Kayky,Ponta-Direita,ATA,Brasil,False,23,31/12/2026,0,Bahia,fim_emprestimo,4.0,24.68,Transfermarkt,08/12/2026,0.549,,24.68,,
+Inter,Alerrandro,Centroavante,ATA,Brasil,False,26,31/12/2026,0,CSKA Moscou,fim_emprestimo,2.5,15.43,Transfermarkt,08/12/2026,0.414,,15.43,,
+Inter,Antonio Sanabria,Centroavante,ATA,Paraguai/Espanha,True,30,31/12/2029,36,,sob_contrato,1.8,11.11,Transfermarkt,08/12/2026,0.51,8.89,,,
+Inter,Raykkonen,Centroavante,ATA,Brasil,False,18,01/02/2029,26,,sob_contrato,1.0,6.17,Transfermarkt,08/12/2026,0.239,4.94,,,

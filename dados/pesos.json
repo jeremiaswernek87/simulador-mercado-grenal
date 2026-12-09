@@ -1,0 +1,51 @@
+{
+  "_nota": "Parâmetros editoriais do modelo. Mude aqui e rode python3 scripts/calcular.py.",
+  "salario": {
+    "_nota": "Peso de cada jogador na folha = (valor em € mi, mínimo 0.3) ^ expoente x fator de idade. A folha conhecida do clube é dividida por esses pesos.",
+    "expoente_valor": 0.6,
+    "valor_minimo_eur_mi": 0.3,
+    "fator_idade": [
+      {"idade_min": 33, "fator": 1.8},
+      {"idade_min": 30, "fator": 1.5},
+      {"idade_min": 0, "fator": 1.0}
+    ]
+  },
+  "fator_contrato_venda": {
+    "_nota": "Multiplica o valor de mercado conforme os meses de contrato restantes em 01/01/2027 quando o clube VENDE um jogador seu.",
+    "faixas": [
+      {"meses_min": 24, "fator": 1.0},
+      {"meses_min": 12, "fator": 0.75},
+      {"meses_min": 6, "fator": 0.5},
+      {"meses_min": 1, "fator": 0.25}
+    ]
+  },
+  "fator_contrato_compra": {
+    "_nota": "Multiplica o valor de mercado quando o clube COMPRA um alvo. Comprar custa mais que vender (ágio de quem não quer vender).",
+    "faixas": [
+      {"meses_min": 24, "fator": 1.2},
+      {"meses_min": 12, "fator": 0.9},
+      {"meses_min": 6, "fator": 0.6},
+      {"meses_min": 1, "fator": 0.3}
+    ]
+  },
+  "renovacao": {
+    "reajuste_salario": 1.10,
+    "luvas_em_salarios": 3
+  },
+  "livre": {
+    "luvas_em_salarios": 3
+  },
+  "emprestimo": {
+    "_nota": "Alvo 'emprestavel' (volta de empréstimo ao clube dono): taxa de empréstimo = valor de mercado x este fator. O clube que pega emprestado paga o salário inteiro.",
+    "taxa_sobre_valor": 0.10
+  },
+  "compra_definitiva_emprestado": {
+    "_nota": "Jogador emprestado ao clube: comprar em definitivo custa o valor de mercado x este fator.",
+    "fator": 1.0
+  },
+  "elenco": {
+    "minimo": 26,
+    "maximo": 32,
+    "minimo_goleiros": 3
+  }
+}

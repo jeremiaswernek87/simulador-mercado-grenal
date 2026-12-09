@@ -1,0 +1,35 @@
+clube,parametro,valor,unidade,tipo,fonte,data
+Grêmio,divisao_2027,Série A,,apurado,Grêmio venceu o Mirassol na 38ª rodada e ficou na Série A (Gazeta Esportiva),02/12/2026
+Grêmio,competicoes_2027,Série A; Libertadores (fase de grupos),,apurado,Vaga pela final da Copa do Brasil; Palmeiras já classificado (Revista Oeste / Flashscore),03/12/2026
+Grêmio,receita_prevista_2027,607.5,R$ mi,apurado,Orçamento preliminar 2027 (Kaliel Dorneles via SouGremio),07/12/2026
+Grêmio,meta_vendas_2027,220,R$ mi,apurado,Orçamento preliminar 2027 (Kaliel Dorneles via SouGremio / Grêmio News),07/12/2026
+Grêmio,receita_tv_2027,140,R$ mi,apurado,Orçamento preliminar 2027 (SouGremio),07/12/2026
+Grêmio,folha_atual,18,R$ mi/mês,apurado,Meta de redução de ~R$ 23 mi para R$ 18 mi (O Povo / Jogada10) — confirmar valor de dezembro,30/07/2026
+Grêmio,teto_folha_2027,18,R$ mi/mês,editorial,Mantém a meta de 2026 enquanto o orçamento 2027 não abre a rubrica,08/12/2026
+Grêmio,verba_inicial,15,R$ mi,editorial,Verba para luvas e taxas antes de qualquer venda,08/12/2026
+Grêmio,retorno_vendas_ate_meta,0.30,fração,editorial,Parte de cada venda que vira crédito enquanto a meta de vendas não é batida,08/12/2026
+Grêmio,retorno_vendas_acima_meta,0.60,fração,editorial,Parte de cada venda que vira crédito depois de bater a meta,08/12/2026
+Grêmio,patrocinio_bet_em_risco,40,R$ mi/ano,apurado,Pitaco (casa de apostas) é máster desde 23/09/2026; imprensa gaúcha aponta ~R$ 40 mi/ano (O Liberal / A Crítica),23/09/2026
+Grêmio,fator_preco_venda,1.0,multiplicador,editorial,Clube na Série A e na Libertadores negocia sem pressão extra,08/12/2026
+Grêmio,limite_estrangeiros_jogo,8,jogadores,apurado,Série A 2027: até 8 estrangeiros relacionados por partida (Netflu / ge),05/12/2026
+Grêmio,transfer_ban_ativo,0,0/1,editorial,Nenhuma sanção ativa encontrada em dez/2026 — conferir lista da Fifa,08/12/2026
+Grêmio,custo_quitar_transfer_ban,0,R$ mi,editorial,,08/12/2026
+Inter,divisao_2027,Série B,,apurado,Rebaixado na 38ª rodada após 3x2 para o Cruzeiro (A Tarde / IstoÉ),02/12/2026
+Inter,competicoes_2027,Série B,,apurado,,02/12/2026
+Inter,receita_prevista_2027,,R$ mi,apurado,Orçamento 2027 ainda não divulgado; eleição presidencial em 12/12/2026,08/12/2026
+Inter,meta_vendas_2027,,R$ mi,apurado,Orçamento 2027 ainda não divulgado,08/12/2026
+Inter,perda_receita_rebaixamento,150,R$ mi,apurado,TV cai de ~R$ 155 mi para ~R$ 24 mi + premiações (Terra),05/12/2026
+Inter,divida_total,1050,R$ mi,apurado,Dado da Anresf (Terra); R$ 554 mi no curto prazo,05/12/2026
+Inter,folha_atual,13,R$ mi/mês,apurado,GZH via SCInter / Terra (entre R$ 12.5 mi e R$ 13.5 mi conforme a fonte),07/12/2026
+Inter,teto_folha_2027,5,R$ mi/mês,apurado,Meta de ~R$ 5 mi para a Série B com apoio dos dois candidatos (Terra / Portal Democrata),07/12/2026
+Inter,verba_inicial,0,R$ mi,editorial,Clube com contas bloqueadas e credores em mediação,08/12/2026
+Inter,retorno_vendas_ate_meta,0.20,fração,editorial,Sem meta de vendas divulgada: vale para todas as vendas,08/12/2026
+Inter,retorno_vendas_acima_meta,0.20,fração,editorial,,08/12/2026
+Inter,patrocinio_bet_em_risco,0,R$ mi/ano,apurado,Sem máster fixo em 2026 (patrocínios pontuais: Shopee / Speedmax / Banrisul),23/09/2026
+Inter,fator_preco_venda,0.8,multiplicador,editorial,Rebaixado e sob pressão de credores: comprador sabe que o Inter precisa vender,08/12/2026
+Inter,limite_estrangeiros_jogo,,jogadores,apurado,Regra da Série B para 2027 não encontrada,08/12/2026
+Inter,transfer_ban_ativo,1,0/1,apurado,Quatro sanções impedem registro de novos jogadores (Terra),05/12/2026
+Inter,custo_quitar_transfer_ban,38,R$ mi,editorial,Teto: soma dos 7 casos com clubes do exterior citados pela Band em set/2026 (~R$ 38 mi),29/09/2026
+Geral,cambio_eur_brl,6.17,R$ por €,apurado,PTAX compra de 04/12/2026 (R$ 6.1716),04/12/2026
+Geral,data_referencia,01/01/2027,,editorial,Data usada para contar meses de contrato e idade,08/12/2026
+Geral,mp_bets_mantida,1,0/1,editorial,Liga o desconto do patrocínio de bet no crédito (MP 1.394/2026 prorrogada em nov/2026),08/12/2026

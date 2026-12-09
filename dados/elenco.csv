@@ -1,0 +1,66 @@
+clube,jogador,posicao,nacionalidade,nascimento,contrato_ate,emprestado_de,valor_mercado_eur_mi,fonte,data_coleta
+Grêmio,Gabriel Grando,Goleiro,Brasil,29/03/2000,31/12/2029,,1.5,Transfermarkt,08/12/2026
+Grêmio,Weverton,Goleiro,Brasil,13/12/1987,31/12/2028,,0.7,Transfermarkt,08/12/2026
+Grêmio,Thiago Beltrame,Goleiro,Brasil/Itália,02/07/2003,31/12/2027,,,Transfermarkt,08/12/2026
+Grêmio,Gabriel Menegon,Goleiro,Brasil,14/10/2008,30/09/2028,,,Transfermarkt,08/12/2026
+Grêmio,Gustavo Martins,Zagueiro,Brasil,11/08/2002,31/12/2027,,5.0,Transfermarkt,08/12/2026
+Grêmio,Wallace,Zagueiro,Brasil,06/12/2004,30/06/2031,,3.0,Transfermarkt,08/12/2026
+Grêmio,Wagner Leonardo,Zagueiro,Brasil,23/07/1999,31/12/2028,,2.0,Transfermarkt,08/12/2026
+Grêmio,Fabián Balbuena,Zagueiro,Paraguai,23/08/1991,30/06/2027,,0.7,Transfermarkt,08/12/2026
+Grêmio,Luis Eduardo,Zagueiro,Brasil,16/01/2008,31/05/2028,,0.5,Transfermarkt,08/12/2026
+Grêmio,Walter Kannemann,Zagueiro,Argentina/Brasil,14/03/1991,31/12/2027,,0.35,Transfermarkt,08/12/2026
+Grêmio,Athos Thawan,Zagueiro,Brasil,29/03/2005,31/12/2029,,,Transfermarkt,08/12/2026
+Grêmio,Marlon,Lateral Esq.,Brasil,20/05/1997,31/12/2028,,3.5,Transfermarkt,08/12/2026
+Grêmio,Pedro Gabriel,Lateral Esq.,Brasil,06/06/2007,31/12/2028,,2.0,Transfermarkt,08/12/2026
+Grêmio,Caio Paulista,Lateral Esq.,Brasil,11/05/1998,31/12/2026,Palmeiras,1.5,Transfermarkt,08/12/2026
+Grêmio,Diego Caito,Lateral Dir.,Brasil,07/06/2004,31/12/2026,Goiás,1.5,Transfermarkt,08/12/2026
+Grêmio,João Pedro,Lateral Dir.,Brasil,15/11/1996,31/12/2027,,1.0,Transfermarkt,08/12/2026
+Grêmio,Marcos Rocha,Lateral Dir.,Brasil,11/12/1988,31/12/2026,,0.15,Transfermarkt,08/12/2026
+Grêmio,Erick Noriega,Volante,Peru,22/10/2001,31/12/2028,,6.0,Transfermarkt,08/12/2026
+Grêmio,Mathías Villasanti,Volante,Paraguai,24/01/1997,31/12/2029,,4.0,Transfermarkt,08/12/2026
+Grêmio,Danilo Barbosa,Volante,Brasil,28/02/1996,31/12/2028,,2.0,Transfermarkt,08/12/2026
+Grêmio,Filip Krovinovic,Volante,Croácia,29/08/1995,31/12/2028,,1.5,Transfermarkt,08/12/2026
+Grêmio,Dodi,Volante,Brasil,17/04/1996,31/12/2026,,0.5,Transfermarkt,08/12/2026
+Grêmio,Juan Nardoni,Meia Central,Argentina/Itália,14/07/2002,31/12/2029,,7.0,Transfermarkt,08/12/2026
+Grêmio,Tiago Augusto,Meia Central,Brasil,02/02/2008,13/07/2027,,0.5,Transfermarkt,08/12/2026
+Grêmio,Riquelme,Meia Ofensivo,Brasil,13/08/2006,31/12/2027,,2.0,Transfermarkt,08/12/2026
+Grêmio,Francis Amuzu,Ponta-Esquerda,Gana/Bélgica,23/08/1999,31/12/2026,,8.0,Transfermarkt,08/12/2026
+Grêmio,Jovane Cabral,Ponta-Esquerda,Cabo Verde/Portugal,14/06/1998,31/12/2027,,1.5,Transfermarkt,08/12/2026
+Grêmio,Tetê,Ponta-Direita,Brasil,15/02/2000,31/12/2029,,7.0,Transfermarkt,08/12/2026
+Grêmio,Cristian Pavón,Ponta-Direita,Argentina/Itália,21/01/1996,31/12/2026,,2.5,Transfermarkt,08/12/2026
+Grêmio,José Enamorado,Ponta-Direita,Colômbia,13/01/1999,31/12/2028,,2.5,Transfermarkt,08/12/2026
+Grêmio,Roger,Ponta-Direita,Brasil,29/04/2008,31/12/2028,,0.4,Transfermarkt,08/12/2026
+Grêmio,Carlos Vinícius,Centroavante,Brasil,25/03/1995,31/12/2026,,6.0,Transfermarkt,08/12/2026
+Grêmio,Matheus Nascimento,Centroavante,Brasil,03/03/2004,30/06/2030,,2.0,Transfermarkt,08/12/2026
+Grêmio,Martin Braithwaite,Centroavante,Dinamarca/Guiana,05/06/1991,31/12/2027,,0.75,Transfermarkt,08/12/2026
+Inter,Anthoni,Goleiro,Brasil,23/01/2002,31/12/2029,,3.0,Transfermarkt,08/12/2026
+Inter,Matheus Cunha,Goleiro,Brasil,24/05/2001,30/06/2027,Cruzeiro,2.5,Transfermarkt,08/12/2026
+Inter,Sergio Rochet,Goleiro,Uruguai/Itália,23/03/1993,31/12/2026,,1.8,Transfermarkt,08/12/2026
+Inter,Kauan,Goleiro,Brasil,27/04/2003,31/12/2027,,,Transfermarkt,08/12/2026
+Inter,Diego Esser,Goleiro,Brasil,13/04/2005,31/12/2026,,,Transfermarkt,08/12/2026
+Inter,Victor Gabriel,Zagueiro,Brasil,28/04/2004,31/12/2029,,4.0,Transfermarkt,08/12/2026
+Inter,Guillermo Maripán,Zagueiro,Chile,06/05/1994,30/06/2028,,2.0,Transfermarkt,08/12/2026
+Inter,Félix Torres,Zagueiro,Equador,11/01/1997,31/12/2026,Corinthians,0.8,Transfermarkt,08/12/2026
+Inter,Juninho,Zagueiro,Brasil,01/02/1995,31/12/2027,,0.7,Transfermarkt,08/12/2026
+Inter,Gabriel Mercado,Zagueiro,Argentina/Espanha,18/03/1987,31/12/2026,,0.1,Transfermarkt,08/12/2026
+Inter,Alexandro Bernabei,Lateral Esq.,Argentina/Itália,24/09/2000,31/12/2028,,8.0,Transfermarkt,08/12/2026
+Inter,Matheus Bahia,Lateral Esq.,Brasil,11/08/1999,31/12/2027,,2.5,Transfermarkt,08/12/2026
+Inter,Bruno Gomes,Lateral Dir.,Brasil/Itália,04/04/2001,31/12/2027,,7.0,Transfermarkt,08/12/2026
+Inter,Braian Aguirre,Lateral Dir.,Argentina,28/07/2000,31/12/2028,,2.5,Transfermarkt,08/12/2026
+Inter,Rodrigo Villagra,Volante,Argentina,14/02/2001,31/12/2026,CSKA Moscou,3.5,Transfermarkt,08/12/2026
+Inter,Ronaldo,Volante,Brasil,23/10/1996,31/12/2026,,2.0,Transfermarkt,08/12/2026
+Inter,Thiago Maia,Volante,Brasil,23/03/1997,31/12/2026,,2.0,Transfermarkt,08/12/2026
+Inter,Benjamin,Volante,Gana,29/05/2006,31/01/2028,,,Transfermarkt,08/12/2026
+Inter,Paulinho Paula,Meia Central,Brasil,08/01/1997,31/12/2027,,1.0,Transfermarkt,08/12/2026
+Inter,Bruno Henrique,Meia Central,Brasil/Itália,21/10/1989,31/12/2026,,0.3,Transfermarkt,08/12/2026
+Inter,Niclas Eliasson,Meia Direita,Suécia/Brasil,07/12/1995,30/06/2027,AEK Atenas,3.0,Transfermarkt,08/12/2026
+Inter,Alan Patrick,Meia Ofensivo,Brasil,13/05/1991,31/12/2027,,2.0,Transfermarkt,08/12/2026
+Inter,Calebe,Meia Ofensivo,Brasil,30/04/2000,30/06/2027,Fortaleza,1.5,Transfermarkt,08/12/2026
+Inter,Allex,Meia Ofensivo,Brasil,04/05/2006,31/12/2027,,1.0,Transfermarkt,08/12/2026
+Inter,Yago Noal,Meia Ofensivo,Brasil,05/02/2007,31/12/2028,,0.5,Transfermarkt,08/12/2026
+Inter,Johan Carbonero,Ponta-Esquerda,Colômbia,20/07/1999,31/12/2029,,7.0,Transfermarkt,08/12/2026
+Inter,Vitinho,Ponta-Esquerda,Brasil,01/04/1999,30/06/2030,,4.0,Transfermarkt,08/12/2026
+Inter,Kayky,Ponta-Direita,Brasil,11/06/2003,31/12/2026,Bahia,4.0,Transfermarkt,08/12/2026
+Inter,Alerrandro,Centroavante,Brasil,12/01/2000,31/12/2026,CSKA Moscou,2.5,Transfermarkt,08/12/2026
+Inter,Antonio Sanabria,Centroavante,Paraguai/Espanha,04/03/1996,31/12/2029,,1.8,Transfermarkt,08/12/2026
+Inter,Raykkonen,Centroavante,Brasil,13/07/2008,01/02/2029,,1.0,Transfermarkt,08/12/2026
