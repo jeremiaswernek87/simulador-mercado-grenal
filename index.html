@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0a0c0f">
+<title>Simulador do Mercado Grenal 2027 — Grêmio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0a0c0f;
+  --bg-card:#15181d;
+  --bg-card2:#1c2027;
+  --border:#262b33;
+  --text:#e9edf1;
+  --text-dim:#8e98a3;
+  --accent:#2f7bff;
+  --accent-dim:rgba(47,123,255,.16);
+  --ok:#3ecf8e;
+  --warn:#e0a83a;
+  --danger:#e65b5b;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+html,body{margin:0;padding:0;}
+body{
+  background:var(--bg);
+  color:var(--text);
+  font-family:'Montserrat',system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  padding-bottom:48px;
+  min-height:100vh;
+}
+button,select,input{font-family:inherit;}
+h1,h2,h3{margin:0;}
+a{color:var(--accent);}
+
+/* ---------- topo ---------- */
+.topbar{
+  position:sticky;top:0;z-index:50;
+  background:rgba(10,12,15,.97);
+  backdrop-filter:blur(6px);
+  border-bottom:1px solid var(--border);
+  padding:10px 12px 12px;
+}
+.brand{
+  display:flex;align-items:baseline;justify-content:space-between;gap:8px;
+  margin-bottom:10px;
+}
+.brand h1{font-size:1.02rem;font-weight:800;letter-spacing:.01em;}
+.brand .sub{font-size:.68rem;color:var(--text-dim);font-weight:500;}
+.stats{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:6px;
+  margin-bottom:10px;
+}
+.stat{
+  background:var(--bg-card);
+  border:1px solid var(--border);
+  border-radius:10px;
+  padding:8px 8px 9px;
+  text-align:center;
+  min-width:0;
+}
+.stat .label{display:block;font-size:.58rem;text-transform:uppercase;letter-spacing:.04em;color:var(--text-dim);font-weight:700;margin-bottom:3px;}
+.stat .value{display:block;font-size:.92rem;font-weight:800;line-height:1.15;word-break:break-word;}
+.stat .value.neg{color:var(--danger);}
+.bar{height:4px;border-radius:3px;background:var(--bg-card2);margin-top:6px;overflow:hidden;}
+.bar-fill{height:100%;background:var(--ok);border-radius:3px;transition:width .2s ease;}
+.bar-fill.over{background:var(--danger);}
+
+.freios{display:flex;flex-wrap:wrap;align-items:center;gap:8px;}
+.toggle{
+  display:flex;align-items:center;gap:7px;
+  background:var(--bg-card);border:1px solid var(--border);border-radius:999px;
+  padding:6px 10px;font-size:.72rem;font-weight:600;color:var(--text-dim);
+  cursor:pointer;flex:1;min-width:200px;
+}
+.toggle input{accent-color:var(--accent);width:16px;height:16px;flex:none;}
+.toggle.on{color:var(--text);border-color:var(--accent);}
+.reset-btn{
+  background:none;border:1px solid var(--border);color:var(--text-dim);
+  border-radius:999px;padding:6px 12px;font-size:.72rem;font-weight:700;cursor:pointer;
+}
+.reset-btn:active{background:var(--bg-card2);}
+
+/* ---------- abas ---------- */
+.tabs{display:flex;border-bottom:1px solid var(--border);}
+.tab-btn{
+  flex:1;background:none;border:none;color:var(--text-dim);
+  font-size:.82rem;font-weight:700;padding:12px 4px;cursor:pointer;
+  border-bottom:2px solid transparent;text-transform:uppercase;letter-spacing:.03em;
+}
+.tab-btn.active{color:var(--text);border-bottom-color:var(--accent);}
+main{padding:12px;max-width:720px;margin:0 auto;}
+.tab-panel{display:none;}
+.tab-panel.active{display:block;}
+
+/* ---------- elenco ---------- */
+.elenco-summary{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:14px;font-size:.78rem;color:var(--text-dim);}
+.elenco-summary b{color:var(--text);}
+.elenco-summary .warn{color:var(--warn);font-weight:700;}
+.setor-block{margin-bottom:18px;}
+.setor-title{
+  font-size:.78rem;text-transform:uppercase;letter-spacing:.05em;
+  color:var(--text-dim);font-weight:800;margin-bottom:8px;
+  display:flex;align-items:center;gap:6px;
+}
+.setor-count{
+  background:var(--bg-card2);color:var(--text-dim);border-radius:999px;
+  padding:1px 7px;font-size:.68rem;
+}
+.player-card{
+  background:var(--bg-card);border:1px solid var(--border);border-radius:12px;
+  padding:11px 12px;margin-bottom:8px;
+}
+.player-top{margin-bottom:6px;}
+.player-name{font-size:.92rem;font-weight:700;}
+.player-meta{font-size:.72rem;color:var(--text-dim);margin-top:2px;}
+.badge{
+  display:inline-block;padding:2px 8px;border-radius:999px;font-size:.6rem;
+  font-weight:700;text-transform:uppercase;letter-spacing:.02em;
+  background:var(--bg-card2);color:var(--text-dim);margin-left:4px;vertical-align:middle;
+}
+.badge-warn{background:rgba(224,168,58,.15);color:var(--warn);}
+.player-money{
+  display:flex;flex-wrap:wrap;gap:4px 12px;font-size:.74rem;color:var(--text-dim);
+  margin-bottom:9px;
+}
+.player-money .extra{color:var(--text);font-weight:600;}
+.player-actions{display:flex;flex-wrap:wrap;gap:6px;}
+.btn{
+  background:none;border:1px solid var(--border);color:var(--text-dim);
+  border-radius:8px;padding:7px 12px;font-size:.76rem;font-weight:700;cursor:pointer;
+}
+.btn.active{background:var(--accent);border-color:var(--accent);color:#fff;}
+.btn.active[data-val="vender"]{background:var(--ok);border-color:var(--ok);color:#06231a;}
+.btn.active[data-val="comprar"]{background:var(--warn);border-color:var(--warn);color:#241a02;}
+.btn.active[data-val="liberar"],.btn.active[data-val="devolver"]{background:#3a4049;border-color:#3a4049;color:#fff;}
+.btn:active{opacity:.8;}
+
+/* ---------- alvos ---------- */
+.filtros{
+  background:var(--bg-card);border:1px solid var(--border);border-radius:12px;
+  padding:12px;margin-bottom:12px;
+}
+.filtros input[type="search"]{
+  width:100%;background:var(--bg-card2);border:1px solid var(--border);color:var(--text);
+  border-radius:8px;padding:9px 10px;font-size:.85rem;margin-bottom:8px;
+}
+.filtros-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px;}
+.filtros select{
+  width:100%;min-width:0;background:var(--bg-card2);border:1px solid var(--border);color:var(--text);
+  border-radius:8px;padding:8px;font-size:.76rem;
+}
+.filtros-preco{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
+.filtros-preco label{display:flex;flex-direction:column;gap:4px;min-width:0;font-size:.66rem;color:var(--text-dim);font-weight:600;}
+.filtros-preco input{
+  width:100%;min-width:0;background:var(--bg-card2);border:1px solid var(--border);color:var(--text);
+  border-radius:8px;padding:8px;font-size:.8rem;
+}
+.alvos-info{font-size:.76rem;color:var(--text-dim);margin-bottom:10px;}
+.alvo-card{
+  background:var(--bg-card);border:1px solid var(--border);border-radius:12px;
+  padding:11px 12px;margin-bottom:8px;
+}
+.alvo-name{font-size:.9rem;font-weight:700;}
+.alvo-meta{font-size:.72rem;color:var(--text-dim);margin-top:2px;}
+.alvo-obs{font-size:.68rem;color:var(--text-dim);margin-top:3px;font-style:italic;}
+.alvo-money{
+  display:flex;flex-wrap:wrap;gap:4px 12px;font-size:.74rem;color:var(--text-dim);
+  margin:8px 0 9px;
+}
+.btn-contratar{
+  width:100%;background:none;border:1px solid var(--accent);color:var(--accent);
+  border-radius:8px;padding:9px 12px;font-size:.78rem;font-weight:800;cursor:pointer;
+  text-transform:uppercase;letter-spacing:.02em;
+}
+.btn-contratar.active{background:var(--ok);border-color:var(--ok);color:#06231a;}
+.btn-contratar.disabled{border-color:var(--border);color:var(--text-dim);cursor:not-allowed;}
+#alvosMais{
+  width:100%;background:var(--bg-card2);border:1px solid var(--border);color:var(--text);
+  border-radius:10px;padding:11px;font-size:.78rem;font-weight:700;cursor:pointer;margin-top:4px;
+}
+.empty{color:var(--text-dim);font-size:.82rem;padding:20px 0;text-align:center;}
+
+footer{
+  max-width:720px;margin:24px auto 0;padding:0 12px;
+  font-size:.66rem;color:var(--text-dim);line-height:1.5;
+}
+.fatal{
+  margin:40px 16px;padding:16px;background:var(--bg-card);border:1px solid var(--danger);
+  border-radius:12px;color:var(--text);font-size:.85rem;
+}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <h1>Grêmio · Mercado 2027</h1>
+    <span class="sub">Simulador do canal do Jeremias Wernek</span>
+  </div>
+  <div class="stats">
+    <div class="stat">
+      <span class="label">Crédito</span>
+      <span class="value" id="statCredito">—</span>
+    </div>
+    <div class="stat">
+      <span class="label">Folha × teto</span>
+      <span class="value" id="statFolha">—</span>
+      <div class="bar"><div class="bar-fill" id="statFolhaBar"></div></div>
+    </div>
+    <div class="stat">
+      <span class="label">Estrangeiros</span>
+      <span class="value" id="statEstrangeiros">—</span>
+    </div>
+  </div>
+  <div class="freios">
+    <label class="toggle on" id="mpToggleWrap" hidden>
+      <input type="checkbox" id="mpToggle" checked>
+      <span id="mpLabel">MP das bets</span>
+    </label>
+    <button type="button" class="reset-btn" id="resetBtn">Resetar simulação</button>
+  </div>
+</header>
+
+<nav class="tabs">
+  <button type="button" class="tab-btn active" data-tab="elenco">Elenco</button>
+  <button type="button" class="tab-btn" data-tab="alvos">Alvos</button>
+</nav>
+
+<main>
+  <section id="tab-elenco" class="tab-panel active">
+    <div class="elenco-summary" id="elencoSummary"></div>
+    <div id="elencoSetores"></div>
+  </section>
+
+  <section id="tab-alvos" class="tab-panel">
+    <div class="filtros">
+      <input type="search" id="fBusca" placeholder="Buscar jogador...">
+      <div class="filtros-grid">
+        <select id="fPosicao">
+          <option value="">Posição (todas)</option>
+          <option value="GOL">Goleiro</option>
+          <option value="ZAG">Zagueiro</option>
+          <option value="LAT">Lateral</option>
+          <option value="VOL">Volante</option>
+          <option value="MEI">Meia</option>
+          <option value="ATA">Atacante</option>
+        </select>
+        <select id="fLiga">
+          <option value="">Liga (todas)</option>
+          <option value="Série A">Série A</option>
+          <option value="Série B">Série B</option>
+          <option value="Série C">Série C</option>
+          <option value="Argentina">Argentina</option>
+        </select>
+      </div>
+      <select id="fSituacao" style="margin-bottom:8px;">
+        <option value="">Situação (todas)</option>
+        <option value="livre">Livre</option>
+        <option value="fim_contrato_2027">Fim de contrato 2027</option>
+        <option value="emprestavel">Emprestável</option>
+        <option value="a_confirmar">A confirmar</option>
+      </select>
+      <div class="filtros-preco">
+        <label>Custo mín. (R$ mi)<input type="number" id="fPrecoMin" min="0" step="0.5" placeholder="0"></label>
+        <label>Custo máx. (R$ mi)<input type="number" id="fPrecoMax" min="0" step="0.5" placeholder="sem limite"></label>
+      </div>
+    </div>
+    <div class="alvos-info" id="alvosInfo"></div>
+    <div id="alvosLista"></div>
+    <button type="button" id="alvosMais" hidden>Mostrar mais</button>
+  </section>
+</main>
+
+<footer id="footer"></footer>
+
+<script>
+const CLUBE = 'Grêmio';
+const LS_KEY = 'simuladorGrenal:gremio:v1';
+const PAGE_SIZE = 60;
+
+const SETORES = [['GOL','Goleiros'],['ZAG','Zagueiros'],['LAT','Laterais'],['VOL','Volantes'],['MEI','Meias'],['ATA','Atacantes']];
+const SIT_LABEL = {sob_contrato:'Sob contrato', fim_contrato:'Fim de contrato', emprestado:'Emprestado', fim_emprestimo:'Fim de empréstimo'};
+const ALVO_SIT_LABEL = {livre:'Livre', fim_contrato_2027:'Fim de contrato 2027', emprestavel:'Emprestável', a_confirmar:'A confirmar'};
+const BUTTONS_BY_SIT = {
+  sob_contrato:[{val:'manter',label:'Manter'},{val:'vender',label:'Vender'}],
+  fim_contrato:[{val:'liberar',label:'Liberar'},{val:'renovar',label:'Renovar'}],
+  emprestado:[{val:'manter',label:'Manter'},{val:'devolver',label:'Devolver'},{val:'comprar',label:'Comprar'}],
+  fim_emprestimo:[{val:'devolver',label:'Devolver'},{val:'comprar',label:'Comprar'}],
+};
+const DEFAULT_DECISAO = {sob_contrato:'manter', fim_contrato:'liberar', emprestado:'manter', fim_emprestimo:'devolver'};
+
+let DATA = null;
+let ELENCO_BY_ID = new Map();
+let ALVOS_BY_ID = new Map();
+let state = null;
+let filtros = {busca:'', posicao:'', liga:'', situacao:'', precoMin:'', precoMax:''};
+let alvosLimit = PAGE_SIZE;
+let activeTab = 'elenco';
+
+const $ = sel => document.querySelector(sel);
+
+function esc(s){
+  return (s==null?'':String(s)).replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+function brl(v){
+  if(v==null || isNaN(v)) return '—';
+  const sign = v<0 ? '-' : '';
+  const abs = Math.abs(v);
+  return sign+'R$ '+abs.toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2})+' mi';
+}
+
+function defaultDecisions(){
+  const d = {};
+  DATA.elenco.forEach(j=>{ d[j.id] = DEFAULT_DECISAO[j.situacao]; });
+  return d;
+}
+function defaultState(){
+  return {mpBets:true, decisions:defaultDecisions(), contratados:[]};
+}
+function loadState(){
+  const def = defaultState();
+  try{
+    const raw = localStorage.getItem(LS_KEY);
+    if(raw){
+      const saved = JSON.parse(raw);
+      state = {
+        mpBets: typeof saved.mpBets==='boolean' ? saved.mpBets : def.mpBets,
+        decisions: Object.assign({}, def.decisions, saved.decisions||{}),
+        contratados: Array.isArray(saved.contratados) ? saved.contratados.filter(id=>ALVOS_BY_ID.has(id)) : [],
+      };
+      return;
+    }
+  }catch(e){}
+  state = def;
+}
+function saveState(){
+  try{ localStorage.setItem(LS_KEY, JSON.stringify(state)); }catch(e){}
+}
+
+function computeSummary(){
+  const clube = DATA.clubes[CLUBE];
+  const p = clube.parametros;
+  const jogadores = DATA.elenco.filter(j=>j.clube===CLUBE);
+  let folha=0, estrangeiros=0, rosterCount=0, goleiros=0, vendasTotal=0, gastos=0;
+
+  jogadores.forEach(j=>{
+    const dec = state.decisions[j.id];
+    let onRoster=false, salario=0;
+    if(j.situacao==='sob_contrato'){
+      if(dec==='manter'){ onRoster=true; salario=j.salario_estimado_mi_mes; }
+      else if(dec==='vender'){ vendasTotal += j.preco_venda_mi||0; }
+    } else if(j.situacao==='fim_contrato'){
+      if(dec==='renovar'){ onRoster=true; salario=j.renovacao_salario_mi_mes; gastos += j.renovacao_luvas_mi||0; }
+    } else if(j.situacao==='emprestado'){
+      if(dec==='manter' || dec==='comprar'){
+        onRoster=true; salario=j.salario_estimado_mi_mes;
+        if(dec==='comprar') gastos += j.preco_compra_definitiva_mi||0;
+      }
+    } else if(j.situacao==='fim_emprestimo'){
+      if(dec==='comprar'){ onRoster=true; salario=j.salario_estimado_mi_mes; gastos += j.preco_compra_definitiva_mi||0; }
+    }
+    if(onRoster){
+      folha += salario; rosterCount++;
+      if(j.estrangeiro) estrangeiros++;
+      if(j.setor==='GOL') goleiros++;
+    }
+  });
+
+  state.contratados.forEach(id=>{
+    const a = ALVOS_BY_ID.get(id);
+    if(!a) return;
+    folha += a.salario_estimado_mi_mes||0;
+    rosterCount++;
+    if(a.estrangeiro) estrangeiros++;
+    if(a.setor==='GOL') goleiros++;
+    gastos += a.custo_entrada_mi||0;
+  });
+
+  const patrocinio = parseFloat(p.patrocinio_bet_em_risco)||0;
+  let creditoBase = clube.credito_inicial_mi;
+  if(patrocinio>0 && !state.mpBets){ creditoBase += clube.desconto_mp_bets_mi; }
+
+  const retornoAte = parseFloat(p.retorno_vendas_ate_meta)||0;
+  const retornoAcima = parseFloat(p.retorno_vendas_acima_meta)||0;
+  const metaRaw = parseFloat(p.meta_vendas_2027);
+  const meta = isNaN(metaRaw) ? Infinity : metaRaw;
+  let creditoVendas;
+  if(vendasTotal<=meta) creditoVendas = vendasTotal*retornoAte;
+  else creditoVendas = meta*retornoAte + (vendasTotal-meta)*retornoAcima;
+
+  const creditoDisponivel = creditoBase + creditoVendas - gastos;
+  const teto = clube.teto_folha_2027_mi_mes;
+  const limiteEstrangeiros = p.limite_estrangeiros_jogo ? parseFloat(p.limite_estrangeiros_jogo) : null;
+
+  return {folha, teto, estrangeiros, limiteEstrangeiros, rosterCount, goleiros, vendasTotal, gastos,
+    creditoDisponivel, patrocinioAplicavel: patrocinio>0, patrocinioValor: patrocinio};
+}
+
+function renderTopbar(s){
+  const cEl = $('#statCredito');
+  cEl.textContent = brl(s.creditoDisponivel);
+  cEl.classList.toggle('neg', s.creditoDisponivel<0);
+
+  $('#statFolha').textContent = brl(s.folha)+' / '+brl(s.teto);
+  $('#statFolha').classList.toggle('neg', s.folha>s.teto);
+  const pct = s.teto>0 ? Math.min(100,(s.folha/s.teto)*100) : 0;
+  const bar = $('#statFolhaBar');
+  bar.style.width = pct+'%';
+  bar.classList.toggle('over', s.folha>s.teto);
+
+  const limTxt = s.limiteEstrangeiros!=null ? (' / '+s.limiteEstrangeiros) : '';
+  const estEl = $('#statEstrangeiros');
+  estEl.textContent = s.estrangeiros+limTxt;
+  estEl.classList.toggle('neg', s.limiteEstrangeiros!=null && s.estrangeiros>s.limiteEstrangeiros);
+}
+
+function renderFreios(s){
+  const wrap = $('#mpToggleWrap');
+  if(s.patrocinioAplicavel){
+    wrap.hidden = false;
+    $('#mpToggle').checked = state.mpBets;
+    wrap.classList.toggle('on', state.mpBets);
+    $('#mpLabel').textContent = 'MP das bets (−'+brl(s.patrocinioValor)+'/ano se ligada)';
+  } else {
+    wrap.hidden = true;
+  }
+}
+
+function playerCard(j){
+  const dec = state.decisions[j.id];
+  const btns = BUTTONS_BY_SIT[j.situacao];
+  let extra = '';
+  if(j.situacao==='sob_contrato') extra = 'Venda estimada: '+brl(j.preco_venda_mi);
+  else if(j.situacao==='fim_contrato') extra = 'Renovar: '+brl(j.renovacao_salario_mi_mes)+'/mês + luvas '+brl(j.renovacao_luvas_mi);
+  else if(j.situacao==='emprestado' || j.situacao==='fim_emprestimo') extra = 'Comprar em definitivo: '+brl(j.preco_compra_definitiva_mi)+(j.emprestado_de?' (de '+esc(j.emprestado_de)+')':'');
+
+  return '<div class="player-card">'
+    +'<div class="player-top">'
+      +'<div class="player-name">'+esc(j.jogador)+'<span class="badge">'+SIT_LABEL[j.situacao]+'</span></div>'
+      +'<div class="player-meta">'+esc(j.posicao)+' · '+j.idade+' anos · '+esc(j.nacionalidade)+(j.estrangeiro?' 🌍':'')+' · até '+esc(j.contrato_ate)+'</div>'
+    +'</div>'
+    +'<div class="player-money">'
+      +'<span>Valor: '+brl(j.valor_mercado_brl_mi)+'</span>'
+      +'<span>Salário: '+brl(j.salario_estimado_mi_mes)+'/mês</span>'
+      +(extra?('<span class="extra">'+extra+'</span>'):'')
+    +'</div>'
+    +'<div class="player-actions">'
+      +btns.map(b=>'<button type="button" class="btn'+(dec===b.val?' active':'')+'" data-val="'+b.val+'" data-action="decide" data-id="'+j.id+'">'+b.label+'</button>').join('')
+    +'</div>'
+  +'</div>';
+}
+
+function renderElenco(s){
+  const jogadores = DATA.elenco.filter(j=>j.clube===CLUBE);
+  const min = DATA.pesos.elenco.minimo, max = DATA.pesos.elenco.maximo, minGol = DATA.pesos.elenco.minimo_goleiros;
+
+  const rosterWarn = (s.rosterCount<min || s.rosterCount>max) ? 'warn' : '';
+  const golWarn = s.goleiros<minGol ? 'warn' : '';
+  $('#elencoSummary').innerHTML =
+    '<span class="'+rosterWarn+'">Elenco: <b>'+s.rosterCount+'</b> jogadores (mín '+min+' · máx '+max+')</span>'
+    +'<span class="'+golWarn+'">Goleiros: <b>'+s.goleiros+'</b> (mín '+minGol+')</span>';
+
+  $('#elencoSetores').innerHTML = SETORES.map(([code,label])=>{
+    const lista = jogadores.filter(j=>j.setor===code).sort((a,b)=>(b.valor_mercado_brl_mi||0)-(a.valor_mercado_brl_mi||0));
+    if(!lista.length) return '';
+    return '<div class="setor-block"><h2 class="setor-title">'+label+'<span class="setor-count">'+lista.length+'</span></h2>'
+      +lista.map(playerCard).join('')+'</div>';
+  }).join('');
+}
+
+function getFilteredAlvos(){
+  let list = DATA.alvos;
+  if(filtros.posicao) list = list.filter(a=>a.setor===filtros.posicao);
+  if(filtros.liga) list = list.filter(a=>a.liga===filtros.liga);
+  if(filtros.situacao) list = list.filter(a=>a.situacao===filtros.situacao);
+  if(filtros.precoMin!=='') { const v=parseFloat(filtros.precoMin); if(!isNaN(v)) list = list.filter(a=>(a.custo_entrada_mi||0) >= v); }
+  if(filtros.precoMax!=='') { const v=parseFloat(filtros.precoMax); if(!isNaN(v)) list = list.filter(a=>(a.custo_entrada_mi||0) <= v); }
+  if(filtros.busca){
+    const q = filtros.busca.toLocaleLowerCase('pt-BR');
+    list = list.filter(a=>a.jogador.toLocaleLowerCase('pt-BR').includes(q));
+  }
+  return list.slice().sort((a,b)=>(b.valor_mercado_brl_mi??-1)-(a.valor_mercado_brl_mi??-1));
+}
+
+function alvoCard(a){
+  const contratado = state.contratados.includes(a.id);
+  let btn;
+  if(contratado){
+    btn = '<button type="button" class="btn-contratar active" data-action="toggle-contratar" data-id="'+a.id+'">Contratado ✓ — remover</button>';
+  } else {
+    btn = '<button type="button" class="btn-contratar" data-action="toggle-contratar" data-id="'+a.id+'">Contratar</button>';
+  }
+  const warn = a.situacao==='a_confirmar' ? '<span class="badge badge-warn">data não confirmada</span>' : '';
+
+  return '<div class="alvo-card">'
+    +'<div class="alvo-top">'
+      +'<div class="alvo-name">'+esc(a.jogador)+'<span class="badge">'+ALVO_SIT_LABEL[a.situacao]+'</span>'+warn+'</div>'
+      +'<div class="alvo-meta">'+esc(a.posicao)+' · '+(a.idade??'idade ?')+' anos · '+esc(a.clube_atual)+' · '+esc(a.liga)+(a.estrangeiro?' · 🌍':'')+'</div>'
+      +(a.obs?('<div class="alvo-obs">'+esc(a.obs)+'</div>'):'')
+    +'</div>'
+    +'<div class="alvo-money">'
+      +'<span>Valor: '+brl(a.valor_mercado_brl_mi)+'</span>'
+      +'<span>Custo: '+brl(a.custo_entrada_mi)+'</span>'
+      +'<span>Salário: '+brl(a.salario_estimado_mi_mes)+'/mês</span>'
+    +'</div>'
+    +'<div class="alvo-actions">'+btn+'</div>'
+  +'</div>';
+}
+
+function renderAlvosInfo(filtered){
+  $('#alvosInfo').textContent = filtered.length+' resultado(s) de '+DATA.alvos.length+(filtered.length>alvosLimit?(' — mostrando '+Math.min(alvosLimit,filtered.length)):'');
+}
+
+function renderAlvosLista(){
+  const filtered = getFilteredAlvos();
+  renderAlvosInfo(filtered);
+  const pagina = filtered.slice(0, alvosLimit);
+  $('#alvosLista').innerHTML = pagina.length ? pagina.map(alvoCard).join('') : '<div class="empty">Nenhum alvo encontrado com esses filtros.</div>';
+  $('#alvosMais').hidden = filtered.length <= alvosLimit;
+}
+
+function renderFooter(){
+  $('#footer').innerHTML = 'Dados gerados em '+esc(DATA.gerado_em)+' · referência '+esc(DATA.data_referencia)
+    +' · câmbio € → R$ '+DATA.cambio_eur_brl+'. Valores e salários são estimativas do modelo (ver README). '
+    +'Os escudos e nomes pertencem aos respectivos clubes.';
+}
+
+function renderAll(){
+  const s = computeSummary();
+  renderTopbar(s);
+  renderFreios(s);
+  renderElenco(s);
+  renderAlvosLista();
+}
+
+function toggleContratar(id){
+  const i = state.contratados.indexOf(id);
+  if(i>=0) state.contratados.splice(i,1);
+  else state.contratados.push(id);
+  saveState();
+  renderAll();
+}
+
+function onFiltroChange(){
+  filtros.busca = $('#fBusca').value.trim();
+  filtros.posicao = $('#fPosicao').value;
+  filtros.liga = $('#fLiga').value;
+  filtros.situacao = $('#fSituacao').value;
+  filtros.precoMin = $('#fPrecoMin').value;
+  filtros.precoMax = $('#fPrecoMax').value;
+  alvosLimit = PAGE_SIZE;
+  renderAlvosLista();
+}
+
+function bindEvents(){
+  document.addEventListener('click', e=>{
+    const decideBtn = e.target.closest('button[data-action="decide"]');
+    if(decideBtn){
+      state.decisions[decideBtn.dataset.id] = decideBtn.dataset.val;
+      saveState();
+      renderAll();
+      return;
+    }
+    const contratarBtn = e.target.closest('button[data-action="toggle-contratar"]');
+    if(contratarBtn){
+      toggleContratar(contratarBtn.dataset.id);
+      return;
+    }
+    const tabBtn = e.target.closest('.tab-btn');
+    if(tabBtn){
+      activeTab = tabBtn.dataset.tab;
+      document.querySelectorAll('.tab-btn').forEach(b=>b.classList.toggle('active', b===tabBtn));
+      document.querySelectorAll('.tab-panel').forEach(p=>p.classList.toggle('active', p.id==='tab-'+activeTab));
+      return;
+    }
+  });
+
+  $('#mpToggle').addEventListener('change', e=>{
+    state.mpBets = e.target.checked;
+    saveState();
+    renderAll();
+  });
+
+  $('#resetBtn').addEventListener('click', ()=>{
+    if(!window.confirm('Resetar todas as decisões da simulação?')) return;
+    state = defaultState();
+    saveState();
+    renderAll();
+  });
+
+  ['fBusca','fPosicao','fLiga','fSituacao','fPrecoMin','fPrecoMax'].forEach(id=>{
+    $('#'+id).addEventListener('input', onFiltroChange);
+  });
+
+  $('#alvosMais').addEventListener('click', ()=>{
+    alvosLimit += PAGE_SIZE;
+    renderAlvosLista();
+  });
+}
+
+async function init(){
+  let res;
+  try{
+    res = await fetch('data/simulador.json', {cache:'no-store'});
+    if(!res.ok) throw new Error('HTTP '+res.status);
+    DATA = await res.json();
+  }catch(e){
+    document.body.innerHTML = '<div class="fatal">Não foi possível carregar <code>data/simulador.json</code>. '
+      +'Abra esta página publicada (GitHub Pages) ou por um servidor local — não funciona abrindo o arquivo direto no navegador.</div>';
+    return;
+  }
+
+  DATA.elenco.forEach((j,i)=>{ j.id = 'e'+i; ELENCO_BY_ID.set(j.id, j); });
+  DATA.alvos.forEach((a,i)=>{ a.id = 'a'+i; ALVOS_BY_ID.set(a.id, a); });
+
+  loadState();
+  bindEvents();
+  renderAll();
+  renderFooter();
+}
+
+init();
+</script>
+</body>
+</html>
